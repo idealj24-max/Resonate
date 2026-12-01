@@ -9,39 +9,62 @@
             --bg: #090a0f;
             --card-bg: #131622;
             --accent: #00f0ff;
-            --accent-glow: rgba(0, 240, 255, 0.3);
+            --accent-glow: rgba(0, 240, 255, 0.35);
             --text: #f0f4f8;
             --text-muted: #8a99ad;
             --danger: #ff3366;
+            --success: #00ff88;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; padding: 16px; }
-        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; padding: 16px; padding-bottom: 110px; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         h1 { font-size: 1.2rem; font-weight: 800; background: linear-gradient(90deg, #00f0ff, #7000ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .badge { font-size: 0.7rem; background: rgba(0,240,255,0.1); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-weight: 600; }
-        .api-box { margin-bottom: 12px; }
-        .api-box input { width: 100%; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); padding: 10px 14px; border-radius: 10px; color: #fff; font-size: 0.9rem; outline: none; }
+        
+        .api-box { margin-bottom: 10px; }
+        .api-box input { width: 100%; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); padding: 10px 14px; border-radius: 10px; color: #fff; font-size: 0.85rem; outline: none; }
         .api-box input:focus { border-color: var(--accent); }
         
-        .media-container { position: relative; width: 100%; height: 220px; background: #000; border-radius: 16px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
+        .media-container { position: relative; width: 100%; height: 180px; background: #000; border-radius: 16px; overflow: hidden; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
         video { width: 100%; height: 100%; object-fit: cover; }
         canvas.preview-canvas { display: none; }
-        .placeholder-text { position: absolute; color: var(--text-muted); font-size: 0.9rem; pointer-events: none; }
+        .placeholder-box { position: absolute; text-align: center; padding: 16px; pointer-events: none; }
+        .placeholder-box p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 4px; }
+        .placeholder-box span { color: var(--accent); font-size: 0.75rem; }
 
-        .controls { display: flex; gap: 10px; margin-bottom: 16px; }
-        .action-btn { flex: 1; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 12px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
-        .action-btn.primary { background: linear-gradient(135deg, #00f0ff, #0077ff); color: #fff; border: none; box-shadow: 0 0 20px var(--accent-glow); }
-        .action-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+        .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+        .tool-btn { flex: 1; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 10px; border-radius: 12px; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: 0.2s; text-align: center; }
+        .tool-btn.active { border-color: var(--danger); color: var(--danger); background: rgba(255,51,102,0.05); }
 
-        .output-card { background: var(--card-bg); border-radius: 16px; padding: 16px; border: 1px solid rgba(255,255,255,0.08); flex: 1; overflow-y: auto; max-height: 35vh; }
-        .output-card h3 { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-        .output-content { font-size: 0.9rem; line-height: 1.5; color: var(--text); white-space: pre-wrap; }
+        .output-card { background: var(--card-bg); border-radius: 16px; padding: 16px; border: 1px solid rgba(255,255,258,0.08); flex: 1; overflow-y: auto; margin-bottom: 12px; }
+        .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .output-header h3 { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .mode-tag { font-size: 0.7rem; color: var(--success); background: rgba(0,255,136,0.1); padding: 2px 8px; border-radius: 8px; }
+        .output-content { font-size: 0.9rem; line-height: 1.55; color: var(--text); }
+        .output-content h4 { color: var(--accent); margin: 12px 0 6px; font-size: 0.95rem; }
+        .output-content strong { color: #fff; }
+        .output-content ul { padding-left: 18px; margin: 6px 0; }
+        .output-content li { margin-bottom: 4px; }
+
+        /* SECTION HISTORIQUE LOCAL */
+        .history-card { background: var(--card-bg); border-radius: 16px; padding: 14px; border: 1px solid rgba(255,255,255,0.08); max-height: 180px; overflow-y: auto; }
+        .history-card h3 { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .history-item { font-size: 0.8rem; padding: 8px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 6px; border-left: 3px solid var(--accent); cursor: pointer; }
+        .history-item span { color: var(--text-muted); font-size: 0.7rem; display: block; }
+
+        /* BOUTON FLOTTANT (FAB) */
+        .fab-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; align-items: center; gap: 10px; }
+        .fab-label { background: rgba(19, 22, 34, 0.92); border: 1px solid rgba(0,240,255,0.3); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(6px); pointer-events: none; }
+        .fab-btn { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #00f0ff, #0066ff); border: none; color: #fff; font-size: 1.5rem; cursor: pointer; box-shadow: 0 6px 25px var(--accent-glow); display: flex; align-items: center; justify-content: center; transition: transform 0.2s, box-shadow 0.2s; }
+        .fab-btn:active { transform: scale(0.92); }
+        .fab-btn.scanning { background: linear-gradient(135deg, var(--danger), #aa0033); box-shadow: 0 0 30px rgba(255, 51, 102, 0.6); animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
     </style>
 </head>
 <body>
     <header>
         <h1>RESONATE // OS</h1>
-        <span id="modelBadge" class="badge">Gemini 3.6 Flash</span>
+        <span id="modelBadge" class="badge">gemini-3.6-flash</span>
     </header>
 
     <div class="api-box">
@@ -50,32 +73,54 @@
 
     <div class="media-container">
         <video id="video" autoplay playsinline muted></video>
-        <span id="placeholder" class="placeholder-text">Caméra inactive (Appuie sur Caméra)</span>
+        <div id="placeholder" class="placeholder-box">
+            <p>Mode Capteur Audio / Vibrations actif</p>
+            <span>(Caméra optionnelle)</span>
+        </div>
         <canvas id="canvas" class="preview-canvas"></canvas>
     </div>
 
-    <div class="controls">
-        <button id="camBtn" class="action-btn">Activer Caméra</button>
-        <button id="scanBtn" class="action-btn primary" disabled>ANALYSE MULTIMODALE</button>
+    <div class="toolbar">
+        <button id="camBtn" class="tool-btn">📷 Activer Caméra</button>
+        <button id="ttsBtn" class="tool-btn">🔊 Voix : ON</button>
     </div>
 
     <div class="output-card">
-        <h3>Diagnostic & Action Physique</h3>
-        <div id="output" class="output-content">Active la caméra et pointe vers un problème physique, une machine ou un environnement à analyser...</div>
+        <div class="output-header">
+            <h3>Diagnostic & Action Physique</h3>
+            <span id="modeTag" class="mode-tag">Mode Audio</span>
+        </div>
+        <div id="output" class="output-content">Appuie sur le bouton flottant (⚡) pour scanner l'environnement ou diagnostiquer un équipement en temps réel.</div>
+    </div>
+
+    <div class="history-card">
+        <h3>Journal des Diagnostics (Local)</h3>
+        <div id="historyList" style="color: var(--text-muted); font-size: 0.8rem;">Aucun diagnostic enregistré pour l'instant.</div>
+    </div>
+
+    <!-- BOUTON FLOTTANT UNIVERSEL -->
+    <div class="fab-container">
+        <span id="fabLabel" class="fab-label">Scanner (Audio)</span>
+        <button id="fabBtn" class="fab-btn" title="Lancer l'analyse">⚡</button>
     </div>
 
     <script>
         const apiKeyInput = document.getElementById('apiKey');
         const camBtn = document.getElementById('camBtn');
-        const scanBtn = document.getElementById('scanBtn');
+        const ttsBtn = document.getElementById('ttsBtn');
+        const fabBtn = document.getElementById('fabBtn');
+        const fabLabel = document.getElementById('fabLabel');
+        const modeTag = document.getElementById('modeTag');
         const video = document.getElementById('video');
         const canvas = document.getElementById('canvas');
         const placeholder = document.getElementById('placeholder');
         const outputDiv = document.getElementById('output');
         const modelBadge = document.getElementById('modelBadge');
+        const historyList = document.getElementById('historyList');
 
-        let mediaStream = null;
-        // Priorité absolue à gemini-3.6-flash avec filets de sécurité automatiques
+        let videoStream = null;
+        let isScanning = false;
+        let ttsEnabled = true;
         const MODELS = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
 
         if(localStorage.getItem('gemini_key')) {
@@ -85,106 +130,170 @@
             localStorage.setItem('gemini_key', apiKeyInput.value);
         });
 
+        // Charger l'historique au démarrage
+        loadHistory();
+
         camBtn.addEventListener('click', async () => {
-            if(mediaStream) {
-                mediaStream.getTracks().forEach(t => t.stop());
-                mediaStream = null;
+            if(videoStream) {
+                videoStream.getTracks().forEach(t => t.stop());
+                videoStream = null;
                 video.srcObject = null;
                 placeholder.style.display = 'block';
-                camBtn.textContent = "Activer Caméra";
-                scanBtn.disabled = true;
+                camBtn.textContent = "📷 Activer Caméra";
+                camBtn.classList.remove('active');
+                fabLabel.textContent = "Scanner (Audio)";
+                modeTag.textContent = "Mode Audio";
                 return;
             }
             try {
-                mediaStream = await navigator.mediaDevices.getUserMedia({ 
+                videoStream = await navigator.mediaDevices.getUserMedia({ 
                     video: { facingMode: "environment" }, 
-                    audio: true 
+                    audio: false 
                 });
-                video.srcObject = mediaStream;
+                video.srcObject = videoStream;
                 placeholder.style.display = 'none';
-                camBtn.textContent = "Couper Caméra";
-                scanBtn.disabled = false;
-                outputDiv.textContent = "Caméra et micro prêts. Pointe vers la zone à diagnostiquer et clique sur Analyse.";
+                camBtn.textContent = "✖ Couper Caméra";
+                camBtn.classList.add('active');
+                fabLabel.textContent = "Scanner (Vision + Audio)";
+                modeTag.textContent = "Multimodal";
             } catch(err) {
-                outputDiv.textContent = "Erreur d'accès aux capteurs : " + err.message;
+                alert("Erreur caméra : " + err.message);
             }
         });
 
-        scanBtn.addEventListener('click', async () => {
+        ttsBtn.addEventListener('click', () => {
+            ttsEnabled = !ttsEnabled;
+            ttsBtn.textContent = ttsEnabled ? "🔊 Voix : ON" : "🔇 Voix : OFF";
+            if(!ttsEnabled) window.speechSynthesis.cancel();
+        });
+
+        fabBtn.addEventListener('click', async () => {
+            if(isScanning) return;
             const apiKey = apiKeyInput.value.trim();
             if(!apiKey) {
                 alert("Entre ta clé API Gemini !");
                 return;
             }
-            if(!mediaStream) {
-                alert("Active la caméra d'abord !");
-                return;
+
+            isScanning = true;
+            fabBtn.classList.add('scanning');
+            fabLabel.textContent = "Écoute en cours...";
+            outputDiv.innerHTML = "Capture des signaux physiques de terrain...";
+
+            let base64Image = null;
+            if(videoStream) {
+                canvas.width = video.videoWidth || 640;
+                canvas.height = video.videoHeight || 480;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                base64Image = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
             }
 
-            scanBtn.disabled = true;
-            outputDiv.textContent = "Capture image & son en cours...";
-
-            canvas.width = video.videoWidth || 640;
-            canvas.height = video.videoHeight || 480;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const base64Image = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
-
             try {
-                const audioTrack = mediaStream.getAudioTracks()[0];
-                const audioStream = new MediaStream([audioTrack]);
+                const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 const mediaRecorder = new MediaRecorder(audioStream);
                 let chunks = [];
 
                 mediaRecorder.ondataavailable = e => { if(e.data.size > 0) chunks.push(e.data); };
                 mediaRecorder.onstop = async () => {
+                    audioStream.getTracks().forEach(t => t.stop());
                     const mimeType = mediaRecorder.mimeType || 'audio/webm';
                     const audioBlob = new Blob(chunks, { type: mimeType });
                     const reader = new FileReader();
                     reader.readAsDataURL(audioBlob);
                     reader.onloadend = async () => {
                         const base64Audio = reader.result.split(',')[1];
-                        await sendMultimodalRequest(base64Image, base64Audio, mimeType.split(';')[0], apiKey);
-                        scanBtn.disabled = false;
+                        await sendSensorData(base64Image, base64Audio, mimeType.split(';')[0], apiKey);
+                        resetFab();
                     };
                 };
 
                 mediaRecorder.start();
                 setTimeout(() => {
                     if(mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-                }, 2000);
+                }, 2500);
 
             } catch(err) {
-                await sendMultimodalRequest(base64Image, null, null, apiKey);
-                scanBtn.disabled = false;
+                if(base64Image) {
+                    await sendSensorData(base64Image, null, null, apiKey);
+                } else {
+                    outputDiv.innerHTML = "Erreur micro : " + err.message;
+                }
+                resetFab();
             }
         });
 
-        async function sendMultimodalRequest(base64Image, base64Audio, audioMime, apiKey) {
-            const parts = [
-                { text: "Tu es Resonate, l'OS sensoriel universel. Analyse cette image et cet enregistrement audio captés sur le terrain. Identifie précisément l'équipement, la pièce ou le problème physique, évalue l'état d'usure ou le dysfonctionnement, et fournis un guide de dépannage ou d'action corrective immédiat, clair et percutant." },
-                {
-                    inline_data: {
-                        mime_type: "image/jpeg",
-                        data: base64Image
-                    }
-                }
-            ];
+        function resetFab() {
+            isScanning = false;
+            fabBtn.classList.remove('scanning');
+            fabLabel.textContent = videoStream ? "Scanner (Vision + Audio)" : "Scanner (Audio)";
+        }
 
-            if(base64Audio && audioMime) {
-                parts.push({
-                    inline_data: {
-                        mime_type: audioMime,
-                        data: base64Audio
-                    }
-                });
+        function formatMarkdown(text) {
+            return text
+                .replace(/### (.*)/g, '<h4>$1</h4>')
+                .replace(/## (.*)/g, '<h4>$1</h4>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/^\* (.*)/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function speakText(text) {
+            if(!ttsEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            // Nettoyer les balises HTML pour la voix
+            const cleanText = text.replace(/<[^>]*>?/gm, '').substring(0, 300); 
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'fr-FR';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function saveToHistory(summary, fullText) {
+            let history = JSON.parse(localStorage.getItem('resonate_history') || '[]');
+            const newItem = {
+                date: new Date().toLocaleString(),
+                summary: summary.substring(0, 60) + '...',
+                fullText: fullText
+            };
+            history.unshift(newItem);
+            if(history.length > 20) history.pop(); // Garder les 20 derniers
+            localStorage.setItem('resonate_history', JSON.stringify(history));
+            loadHistory();
+        }
+
+        function loadHistory() {
+            let history = JSON.parse(localStorage.getItem('resonate_history') || '[]');
+            if(history.length === 0) {
+                historyList.innerHTML = "Aucun diagnostic enregistré.";
+                return;
             }
+            historyList.innerHTML = "";
+            history.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerHTML = `<strong>${item.date}</strong>${item.summary}`;
+                div.onclick = () => {
+                    outputDiv.innerHTML = formatMarkdown(item.fullText);
+                };
+                historyList.appendChild(div);
+            });
+        }
+
+        async function sendSensorData(base64Image, base64Audio, audioMime, apiKey) {
+            const promptText = base64Image 
+                ? "Tu es Resonate, l'OS sensoriel universel. Analyse cette image et cet enregistrement audio captés sur le terrain. Identifie précisément l'équipement ou le problème physique, évalue les risques et donne un plan d'action immédiat, clair et percutant."
+                : "Tu es Resonate, l'OS sensoriel universel. Analyse ce signal acoustique et vibratoire capté par le micro du smartphone. Identifie la source, diagnostique toute anomalie mécanique ou environnementale et propose une action immédiate.";
+
+            const parts = [{ text: promptText }];
+            if(base64Image) parts.push({ inline_data: { mime_type: "image/jpeg", data: base64Image } });
+            if(base64Audio && audioMime) parts.push({ inline_data: { mime_type: audioMime, data: base64Audio } });
 
             let lastError = "";
 
             for (const model of MODELS) {
                 modelBadge.textContent = model;
-                outputDiv.textContent = `Analyse par ${model}...`;
+                fabLabel.textContent = `Analyse (${model})...`;
 
                 try {
                     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
@@ -196,15 +305,20 @@
                     const data = await response.json();
 
                     if (response.ok && data.candidates && data.candidates[0].content) {
-                        outputDiv.textContent = data.candidates[0].content.parts[0].text;
+                        const rawText = data.candidates[0].content.parts[0].text;
+                        const formattedHtml = formatMarkdown(rawText);
+                        outputDiv.innerHTML = formattedHtml;
+                        
+                        // Sauvegarder dans l'historique et lire à voix haute
+                        saveToHistory(rawText, rawText);
+                        speakText(rawText);
                         return;
                     } else {
                         lastError = data.error ? `${data.error.code} : ${data.error.message}` : JSON.stringify(data);
-                        // Si 503 (surcharge) ou 404 (modèle indisponible), on passe automatiquement au modèle suivant
                         if (response.status === 503 || response.status === 404 || response.status === 429) {
                             continue;
                         } else {
-                            break; // Erreur de clé API invalide, inutile de boucler
+                            break;
                         }
                     }
                 } catch (err) {
@@ -212,7 +326,7 @@
                 }
             }
 
-            outputDiv.textContent = "Erreur de réponse : " + lastError;
+            outputDiv.innerHTML = "Erreur de réponse : " + lastError;
         }
     </script>
 </body>

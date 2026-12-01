@@ -72,7 +72,7 @@
 <body>
     <header>
         <h1>RESONATE // OS</h1>
-        <span id="modelBadge" class="badge">gemini-3.6-flash</span>
+        <span id="modelBadge" class="badge">gemini-3.8-flash</span>
     </header>
 
     <div class="api-box">
@@ -107,7 +107,7 @@
 
     <!-- CHAT INTERACTIF DE SUIVI -->
     <div class="chat-box">
-        <input type="text" id="chatInput" placeholder="Pose une question de suivi (ex: Comment réparer ça ?)..." />
+        <input type="text" id="chatInput" placeholder="Pose une question de suivi..." />
         <button id="chatBtn">Envoyer</button>
     </div>
 
@@ -143,7 +143,9 @@
         let isScanning = false;
         let ttsEnabled = true;
         let lastDiagnosticText = "";
-        const MODELS = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+        
+        // Liste mise à jour avec le nouveau modèle de référence gemini-3.8-flash
+        const MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash'];
 
         if(localStorage.getItem('gemini_key')) {
             apiKeyInput.value = localStorage.getItem('gemini_key');
@@ -195,7 +197,6 @@
             window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank');
         });
 
-        // Chat interactif de suivi
         chatBtn.addEventListener('click', async () => {
             const question = chatInput.value.trim();
             const apiKey = apiKeyInput.value.trim();
@@ -230,7 +231,6 @@
                 base64Image = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
             }
 
-            // Fallback direct si l'audio pose problème sur certains navigateurs mobiles
             try {
                 const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 const mediaRecorder = new MediaRecorder(audioStream);
@@ -256,7 +256,6 @@
                 }, 2500);
 
             } catch(err) {
-                // Si le micro échoue, on envoie au moins l'image si elle existe, ou une erreur propre
                 if(base64Image) {
                     await sendSensorData(base64Image, null, null, apiKey);
                 } else {
@@ -377,7 +376,7 @@
         async function sendFollowUpQuery(question, apiKey) {
             const prompt = `En te basant sur le dernier diagnostic Resonate, réponds précisément et techniquement à cette question de suivi : "${question}"`;
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`, {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
